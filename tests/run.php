@@ -242,6 +242,10 @@ check('Geraeteart aus dem Typ', [UniDaten::typ('udm'), UniDaten::typ('UGW'), Uni
 // ---------------------------------------------------------------- Unit: Befehle
 check('Befehlstopic', [UniBefehle::parseTopic('unifi/befehl/switch_keller/port11/poe'), UniBefehle::parseTopic('unifi/befehl/switch_keller/port11/poe/quittung'), UniBefehle::parseTopic('unifi/befehl/x/port/poe'),
     UniBefehle::parseTopic('unifi/befehl/x/port1234/poe'), UniBefehle::parseTopic('fremd/befehl/x/port1/poe')], [['switch_keller', 11, 'poe'], null, null, null, null]);
+check('Befehlstopic ungueltig: Hinweis mit richtigem Topic bei fehlendem "port", nichts bei gueltigen Befehlen, Quittungen und fremden Topics',
+    [UniBefehle::topicFehler('unifi/befehl/usw_pro_48_poe_-_technikraum/19/poe'), UniBefehle::topicFehler('unifi/befehl/switch_keller/poe'),
+        UniBefehle::topicFehler('unifi/befehl/switch_keller/port11/poe'), UniBefehle::topicFehler('unifi/befehl/switch_keller/19/poe/quittung'), UniBefehle::topicFehler('unifi/switch_keller/port11/up')],
+    ['Topic ungültig, erwartet unifi/befehl/<gerät>/port<nr>/<befehl> (hier: unifi/befehl/usw_pro_48_poe_-_technikraum/port19/poe)', 'Topic ungültig, erwartet unifi/befehl/<gerät>/port<nr>/<befehl>', null, null, null]);
 $cfgSw = ['befehle_ports' => '11-13, 22, 25'];
 $pr = fn(array $cfg, ?array $g, int $port, string $b, string $v) => UniBefehle::pruefen($cfg, $g, $port, $b, $v);
 check('Befehle: ab Werk gesperrt', $pr(['befehle_ports' => ''], $sw, 11, 'poe', '0'), 'Befehle für Port 11 sind gesperrt (im Reiter „Geräte“ freigeben)');
@@ -395,6 +399,10 @@ if ($ext) {
     check('A: Netzuebersicht fuer die Weboberflaeche liegt im RAM-Ordner', [count($netz['modell']['geraete'] ?? []), $netz['modell']['clients']['gesamt'] ?? null], [4, 19]);
     check('A: Status.json ohne Passwort, mit Geraeten', [str_contains((string)file_get_contents("$dA/run/status.json"), GWPW), array_keys($statusVon($dA)['geraete'] ?? [])], [false, ['gateway', 'switch_keller', 'ap_wohnzimmer', 'ap_dachboden']]);
     // Befehle
+    $q = $befehl("unifi/befehl/$sw/11/poe", '0');
+    check('A: Befehlstopic ohne "port": Quittung mit Hinweis auf das richtige Topic, Warnung im Log, nichts geschaltet',
+        [$q, str_contains($logA(), "Befehl auf unifi/befehl/$sw/11/poe abgelehnt"), str_contains($glog(), 'PUT')],
+        [["abgelehnt: Topic ungültig, erwartet unifi/befehl/<gerät>/port<nr>/<befehl> (hier: unifi/befehl/$sw/port11/poe)"], true, false]);
     $q = $befehl("unifi/befehl/$sw/port6/poe", '0');
     check('A: Befehl fuer nicht freigegebenen Port wird abgelehnt', $q, ['abgelehnt: Befehle für Port 6 sind gesperrt (im Reiter „Geräte“ freigeben)']);
     check('A: abgelehnter Befehl erreicht das Gateway nicht', [str_contains($glog(), 'PUT '), str_contains($glog(), 'CMD ')], [false, false]);

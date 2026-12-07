@@ -2,6 +2,11 @@
 
 Alle Änderungen an diesem Plugin. Schema: MAJOR.MINOR.PATCH.
 
+## [0.3.3] - 2026-12-07
+
+### Behoben
+- **Falsch gebaute Befehls-Topics bekommen eine Quittung:** Ein Topic unter `unifi/befehl/`, das nicht dem Schema `unifi/befehl/<gerät>/port<nr>/<befehl>` entspricht (häufig: Portnummer ohne `port`, also `…/19/poe` statt `…/port19/poe`), wurde bisher stillschweigend übergangen, ohne Quittung und ohne Logeintrag. Jetzt meldet das Plugin unter `<topic>/quittung` `abgelehnt: Topic ungültig, erwartet unifi/befehl/<gerät>/port<nr>/<befehl>`, bei fehlendem `port` mit dem richtigen Topic als Hinweis, und schreibt eine Warnung ins Log (höchstens alle 10 Minuten).
+
 ## [0.3.2] - 2026-11-16
 
 ### Behoben

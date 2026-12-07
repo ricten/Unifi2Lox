@@ -194,7 +194,13 @@ $abfragen = function (int $now) use (&$ctl, &$authStatus, &$authText, &$authSeit
 $befehl = function (string $topic, string $msg, MqttClient $mqtt) use (&$nameZuMac, &$modell, &$uni, &$ctl, &$authStatus, &$letzterBefehl, &$abfrageNext, &$roh, $paths, $log) {
     $p = UniBefehle::parseTopic($topic);
     if ($p === null) {
-        return;         // auch alle .../quittung
+        // eigene Quittungen uebergehen; ein falsch gebautes Befehlstopic (z. B. ohne "port") bekommt eine Quittung mit Hinweis
+        $f = UniBefehle::topicFehler($topic);
+        if ($f !== null) {
+            $log->warn('Befehl auf ' . $topic . ' abgelehnt: ' . $f, 'topic-ungueltig');      // hoechstens alle 10 Minuten im Log
+            $mqtt->publish($topic . '/quittung', 'abgelehnt: ' . $f);
+        }
+        return;
     }
     [$name, $port, $cmd] = $p;
     $quit = $topic . '/quittung';

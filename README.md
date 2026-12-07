@@ -4,7 +4,7 @@ LoxBerry-Plugin für **UniFi-Netzwerkgeräte** (Cloud Gateway, Dream Machine, Sw
 
 Ersetzt den ioBroker-Adapter für UniFi. Spezifikation und Messbefunde: [SPEZIFIKATION.md](SPEZIFIKATION.md).
 
-**Version 0.1.0 (Beta).** Läuft mit PHP 7.4, 8.2, 8.3 und 8.4 (LoxBerry 4.0 oder neuer).
+**Version 0.3.3 (Beta).** Läuft mit PHP 7.4, 8.2, 8.3 und 8.4 (LoxBerry 4.0 oder neuer).
 
 ```
 Switch / AP  <->  UniFi-Gateway  <->  Unifi2Lox (LoxBerry)  ->  MQTT-Broker  ->  MQTT-Gateway  ->  Miniserver
@@ -19,7 +19,7 @@ Switch / AP  <->  UniFi-Gateway  <->  Unifi2Lox (LoxBerry)  ->  MQTT-Broker  -> 
 | **PoE-Befehle** (`poe`, `neustart`) | am Cloud Gateway an **einem Kamera-Port** des Switches geprüft (2026-11-14): `poe 0` schaltet das Gerät nach etwa 12 s stromlos, `poe 1` stellt es wieder her (die Rückkehr des PoE dauert bis etwa eine Minute), `neustart` wirkt bei anliegendem PoE; die Liste `port_overrides` blieb danach unverändert. Außerdem gegen ein nachgebildetes Gateway getestet |
 | **Port ein/aus** (`aktiv`) | am Cloud Gateway an **Port 2 des Gateways** geprüft (2026-11-16): aus, ein mit Merker (Eintrag danach exakt wie vorher), aus; Wirkung nach etwa 10 s. Ports eines Switches und Ports mit angeschlossenem Gerät **noch nicht** geprüft. Ein `forward` allein verwirft das Gateway, das Plugin setzt wie die Oberfläche vier Felder gemeinsam |
 | Klassische Controller-Software (ohne UniFi OS) | nur als Rückfall eingebaut, ungeprüft |
-| Tests | 190 automatische Prüfungen gegen ein Fake-Gateway, unter PHP 7.4, 8.2, 8.3 und 8.4 |
+| Tests | 290 automatische Prüfungen gegen ein Fake-Gateway, unter PHP 7.4, 8.2, 8.3 und 8.4 |
 
 Das Plugin nutzt die **inoffizielle** Schnittstelle des Network-Dienstes (dieselbe wie die Weboberfläche des Gateways). Ubiquiti kann sie mit einem Update ändern. Es spricht nur mit dem Gateway im eigenen Netz, nicht mit der Ubiquiti-Cloud. Das Plugin ist nicht von Ubiquiti.
 

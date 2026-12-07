@@ -47,6 +47,23 @@ final class UniBefehle
     }
 
     /**
+     * Grund, warum ein Topic unter unifi/befehl/ kein gueltiger Befehl ist (ohne "abgelehnt: "), oder null:
+     * null bei gueltigen Befehlen, bei Quittungen (.../quittung, die sendet das Plugin selbst) und bei Topics ausserhalb von unifi/befehl/.
+     * Haeufigster Fehler: Portnummer ohne "port" (…/19/poe statt …/port19/poe), dann mit dem richtigen Topic als Hinweis.
+     */
+    public static function topicFehler(string $topic): ?string
+    {
+        if (strpos($topic, 'unifi/befehl/') !== 0 || substr($topic, -9) === '/quittung' || self::parseTopic($topic) !== null) {
+            return null;
+        }
+        $erwartet = 'Topic ungültig, erwartet unifi/befehl/<gerät>/port<nr>/<befehl>';
+        if (preg_match('#^unifi/befehl/([a-z0-9_-]+)/([0-9]{1,3})/([a-z0-9_]+)$#', $topic, $m)) {
+            return $erwartet . ' (hier: unifi/befehl/' . $m[1] . '/port' . $m[2] . '/' . $m[3] . ')';
+        }
+        return $erwartet;
+    }
+
+    /**
      * Prueft einen Befehl gegen Freigabe, Wert und Zustand. Liefert null (in Ordnung) oder den Ablehnungsgrund (ohne "abgelehnt: ").
      * @param array $cfgGeraet Einstellungen des Geraets (befehle_ports, schalt_ports)
      * @param array|null $g Geraet aus UniDaten::modell() (null = unbekannt)

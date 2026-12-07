@@ -5,7 +5,7 @@
 ^ Autor | Rico Tengler |
 ^ Logo | {{:plugins:unifi2lox:unifi2lox.png?64|Unifi2Lox}} |
 ^ Status | BETA |
-^ Version | 0.3.2 |
+^ Version | 0.3.3 |
 ^ Min. LB Version | 4.0.0.0 |
 ^ Release Download | https://github.com/ricten/Unifi2Lox/releases/latest/download/unifi2lox.zip |
 ^ Pre-Release Download | - |
@@ -173,6 +173,7 @@ Ab Werk gesperrt, im Reiter //Geräte// je Port freizugeben. Virtueller Ausgang:
 | „Verbindung zum Gateway nicht möglich“ | Adresse und Port prüfen, vom LoxBerry aus erreichbar? Firewall? |
 | „Zertifikat des Gateways nicht prüfbar“ | „Zertifikat prüfen“ ausschalten (selbstsigniertes Zertifikat) |
 | Befehl „abgelehnt: Keine Berechtigung“ | Für Befehle braucht das Konto „Full Management“ für Network |
+| Befehl „abgelehnt: Topic ungültig …“ | Das Topic ist falsch gebaut, meist fehlt ''port'' vor der Portnummer (''…/port19/poe'' statt ''…/19/poe''); der Hinweis in Klammern nennt das richtige Topic |
 | Befehl „abgelehnt: Befehle für Port N sind gesperrt“ | Port im Reiter Geräte bei „Befehle für Ports“ eintragen |
 | Befehl „abgelehnt: … nicht bereit“ | Der Port liefert gerade kein PoE (z. B. kurz nach „PoE ein“): kurz warten |
 | Keine Werte in Loxone, aber in MQTT | Gateway V2: Abo von Hand eintragen, das V2 vergleicht Topics exakt |
@@ -183,6 +184,7 @@ Weitere Hinweise: [[https://github.com/ricten/Unifi2Lox/blob/main/docs/wiki/Fehl
 ===== 8. Changelog =====
 
 ^ Version ^ Änderung ^
+| 0.3.3 | Falsch gebaute Befehls-Topics (z. B. ohne ''port'' vor der Portnummer) bekommen eine Quittung mit Hinweis auf das richtige Topic und eine Warnung im Log, statt stillschweigend übergangen zu werden |
 | 0.3.2 | Reiter „Netzwerk“: Client- und Port-Tabellen mit festen Spaltenbreiten, die Spalten stehen in allen Geräten untereinander |
 | 0.3.1 | Reiter „Netzwerk“: am Uplink-Port steht das übergeordnete Gerät mit Port, die WAN-Anschlüsse des Gateways sind gekennzeichnet („Internet (WAN 1, Anbieter)“) |
 | 0.3.0 | Internetverbindung (nur lesend): Anbieter, Status, Verbindungsdauer, öffentliche IP, Latenz, Verfügbarkeit, WAN-Anschlüsse, Speedtest; je Client einzeln wählbar: Online-Status, IP-Adresse und aktive Verbindung |
